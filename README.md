@@ -2,7 +2,7 @@
 
 Organize app acceptance criteria and supplied observations into evidenced passes, failures, and unknowns.
 
-**Paid endpoint:** `POST /v1/review` — 0.04 USDC on Base through x402.
+**Paid endpoint (paused):** `POST /v1/review` — 0.04 USDC on Base through x402. This route currently returns HTTP 503 until a safe Base payout address is configured.
 **Free example:** `GET /example` · **Health:** `GET /health` · **OpenAPI:** `GET /openapi.json` · **x402 discovery:** `GET /.well-known/x402`
 
 This service does not visit or independently validate the application. A pass requires a supplied evidence URL.
@@ -13,7 +13,7 @@ This service does not visit or independently validate the application. A pass re
 curl -sS https://ai-app-flow-evidence.defcronyke.workers.dev/example
 ```
 
-An unsigned request to the paid route returns the x402 quote without charging. Use a funded wallet only after reviewing the amount, network and recipient shown in the response.
+The paid route currently fails closed with HTTP 503 while the payout address is being rotated. Do not send a payment until the endpoint is re-enabled and its quote shows the reviewed recipient.
 
 ## Development
 
